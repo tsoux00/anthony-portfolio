@@ -3385,7 +3385,30 @@ html.lightbox-open{ overflow: hidden; }
 .skills__tab svg{ width: 15px; height: 15px; }
 .skills__grid[hidden]{ display:none; }
 .skills__grid.is-entering{ animation: motionRise .45s var(--ease) both; }
-.skills__grid--pair{ columns: 320px 2; }
+/* Tab panels use fixed, height-balanced columns (set by --cols and the
+   .skills__col wrappers) instead of multi-column masonry, which leaves an
+   empty column when a group only has a few tall cards. */
+.skills__grid--split{
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+.skills__grid--split[hidden]{ display: none; }
+.skills__col{ display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.skills__col .skill-card{ margin-bottom: 0; }
+/* Last card in each column grows so every column ends on the same line */
+.skills__col > .skill-card:last-child{ flex: 1 1 auto; }
+/* Tablet: two balanced columns; phone: one column */
+@media (max-width: 959px){
+  .skills__grid--split{ display: block; columns: 2; column-gap: 24px; }
+  .skills__col{ display: contents; }
+  .skills__col .skill-card{ margin-bottom: 24px; }
+}
+@media (max-width: 640px){
+  .skills__grid--split{ columns: 1; }
+}
 .skills__grid:focus-visible{ outline-offset: 8px; border-radius: 12px; }
 
 /* Inline link inside experience bullets */
