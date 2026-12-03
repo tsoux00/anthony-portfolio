@@ -3385,29 +3385,28 @@ html.lightbox-open{ overflow: hidden; }
 .skills__tab svg{ width: 15px; height: 15px; }
 .skills__grid[hidden]{ display:none; }
 .skills__grid.is-entering{ animation: motionRise .45s var(--ease) both; }
-/* Tab panels use fixed, height-balanced columns (set by --cols and the
-   .skills__col wrappers) instead of multi-column masonry, which leaves an
-   empty column when a group only has a few tall cards. */
-.skills__grid--split{
+/* Tab panels: categories stack as full-width cards and each card lays its
+   skills out in a responsive grid, so card height always follows its content
+   (no empty columns, no blank space inside cards). */
+.skills__grid--stack{
   columns: auto;
-  display: grid;
-  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 24px;
-  align-items: stretch;
 }
-.skills__grid--split[hidden]{ display: none; }
-.skills__col{ display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-.skills__col .skill-card{ margin-bottom: 0; }
-/* Last card in each column grows so every column ends on the same line */
-.skills__col > .skill-card:last-child{ flex: 1 1 auto; }
-/* Tablet: two balanced columns; phone: one column */
-@media (max-width: 959px){
-  .skills__grid--split{ display: block; columns: 2; column-gap: 24px; }
-  .skills__col{ display: contents; }
-  .skills__col .skill-card{ margin-bottom: 24px; }
+.skills__grid--stack[hidden]{ display: none; }
+.skills__grid--stack .skill-card{ margin-bottom: 0; }
+.skills__grid--stack .skill-list{
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  column-gap: 36px;
+  row-gap: 6px;
+}
+.skills__grid--stack .skill-list li{
+  border-bottom: none;
+  padding: 10px 0;
 }
 @media (max-width: 640px){
-  .skills__grid--split{ columns: 1; }
+  .skills__grid--stack .skill-list{ row-gap: 2px; }
 }
 .skills__grid:focus-visible{ outline-offset: 8px; border-radius: 12px; }
 
@@ -3427,3 +3426,5 @@ html.lightbox-open{ overflow: hidden; }
   .nav__name-full{ display:none; }
   .nav__name-short{ display:inline; }
 }
+
+.nowrap{ white-space: nowrap; }
