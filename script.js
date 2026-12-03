@@ -573,7 +573,7 @@ if (!window.__thonyPortfolioScriptInit) {
     }
 
     function initResumeDownloadTracking() {
-      const resumeLinks = document.querySelectorAll('a[download][href$="resume.pdf"]');
+      const resumeLinks = document.querySelectorAll('a[download][href$="resume.pdf" i]');
       if (!resumeLinks.length) return;
 
       resumeLinks.forEach(link => {
