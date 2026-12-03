@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Multi-Channel Outreach Agent · Case Study · Anthony Rasolofoarimanana</title>
+<meta name="description" content="Case study: the GenHax multi-channel outreach agent. Invite-first LinkedIn prospecting plus Slack and email campaigns, with LinkedIn-confirmed delivery so every reported send is real." />
+<link rel="icon" type="image/png" href="../image/favicon2.jpg">
+<script>
+  /* Apply the saved or system theme before first paint (same key as the home page) */
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../case-study.css">
+</head>
+<body class="case-page">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav case-nav">
+  <div class="nav__inner">
+    <a href="../" class="nav__brand">
+      <span class="nav__avatar">
+        <img src="../image/Profile.webp" alt="" width="32" height="32">
+      </span>
+      <span class="nav__name">
+        <span class="nav__name-full">anthony<span class="nav__dim">.rasolofoarimanana</span></span>
+        <span class="nav__name-short">anthony<span class="nav__dim">.ras</span></span>
+        <span class="visually-hidden"> (home)</span>
+      </span>
+    </a>
+    <div class="nav__actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.4M12 19.1v2.4M4.5 12H2M22 12h-2.5M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="section-inner case">
+    <a href="../#agents" class="link-btn case__back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to AI agents</a>
+
+    <header class="case__header">
+      <p class="release-tag">case study · GenHax · Community Growth</p>
+      <h1 class="case__title">Multi-Channel Outreach Agent</h1>
+      <p class="case__lede">Runs prospecting campaigns that invite new people to join GenHax.</p>
+    </header>
+
+      <section class="case__section" aria-labelledby="context">
+        <h2 id="context"><span class="case__num" aria-hidden="true">01</span>Context</h2>
+        <div class="case__prose">
+          <p>GenHax runs hackathons and learning events for about 50–200 participants each, and grows its community by inviting new people to join. This agent runs those invitation campaigns.</p>
+        </div>
+      </section>
+
+      <section class="case__section" aria-labelledby="problem">
+        <h2 id="problem"><span class="case__num" aria-hidden="true">02</span>The problem</h2>
+        <div class="case__prose">
+          <p>Reaching new people across LinkedIn, Slack communities, and email is repetitive work. An earlier version of the outreach agent also reported sends that never happened, so its numbers could not be trusted. I led the root-cause analysis of those false sends.</p>
+        </div>
+      </section>
+
+      <section class="case__section" aria-labelledby="how">
+        <h2 id="how"><span class="case__num" aria-hidden="true">03</span>How the agent works</h2>
+        <div class="case__prose">
+          <p>The agent targets 2nd-degree LinkedIn contacts with an invite-first flow: it sends a connection request first, and writes a personalized message only after the request is accepted.</p>
+        </div>
+        <ol class="flow" style="--steps: 3;">
+          <li class="flow__step"><span class="flow__num" aria-hidden="true">1</span><span class="flow__label"><span class="visually-hidden">Step 1: </span>Select 2nd-degree LinkedIn contacts</span></li>
+          <li class="flow__step"><span class="flow__num" aria-hidden="true">2</span><span class="flow__label"><span class="visually-hidden">Step 2: </span>Send a connection request<span class="flow__hint">No message yet</span></span></li>
+          <li class="flow__step"><span class="flow__num" aria-hidden="true">3</span><span class="flow__label"><span class="visually-hidden">Step 3: </span>Check for acceptance</span></li>
+          <li class="flow__step flow__step--fork">
+            <span class="flow__fork-head"><span class="flow__num" aria-hidden="true">4</span><span class="flow__label"><span class="visually-hidden">Step 4: </span>Next action</span></span>
+            <ul class="flow__branches">
+              <li class="flow__branch"><span class="flow__pill flow__pill--ok">Accepted</span>Send a personalized message, confirmed on LinkedIn</li>
+              <li class="flow__branch"><span class="flow__pill flow__pill--muted">Not yet</span>No message is sent</li>
+            </ul>
+          </li>
+        </ol>
+        <p class="case__note">The same agent runs coordinated campaigns in Slack communities and by email prospecting, alongside LinkedIn.</p>
+      </section>
+
+      <section class="case__section" aria-labelledby="guardrails">
+        <h2 id="guardrails"><span class="case__num" aria-hidden="true">04</span>Guardrails &amp; human validation</h2>
+        <ul class="case__checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Invite-first.</strong> No one gets a message before accepting the connection request.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>LinkedIn-confirmed delivery.</strong> A send only counts once LinkedIn confirms it.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Sleep/crash and stuck-run recovery.</strong> Interrupted runs are recovered automatically.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Counter reconciliation,</strong> so every reported send is real.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>A Stop agent control</strong> in the GenHax desktop app.</span></li>
+        </ul>
+      </section>
+
+      <section class="case__section" aria-labelledby="stack">
+        <h2 id="stack"><span class="case__num" aria-hidden="true">05</span>Tech stack</h2>
+        <ul class="chip-list">
+          <li class="chip">LinkedIn</li>
+          <li class="chip">Slack API</li>
+          <li class="chip">Email</li>
+          <li class="chip">Browser Automation</li>
+          <li class="chip">Claude Code</li>
+        </ul>
+      </section>
+
+      <section class="case__section" aria-labelledby="media">
+        <h2 id="media"><span class="case__num" aria-hidden="true">06</span>Media</h2>
+        <figure class="case__figure">
+          <button type="button" class="shot shot--large" data-lightbox data-full="../image/agents/outreach-full.webp" data-full-width="1337" data-full-height="842" data-caption="The GenHax desktop app: Chrome extension connected, account, daily credits and the Stop agent control." aria-label="Enlarge screenshot: Multi-Channel Outreach Agent">
+            <span class="shot__window">
+              <span class="shot__chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+              <img class="shot__img" src="../image/agents/outreach-1280.webp" srcset="../image/agents/outreach-640.webp 640w, ../image/agents/outreach-1280.webp 1280w" sizes="(max-width: 1120px) 92vw, 1040px" width="1280" height="806" style="aspect-ratio: 1337 / 842;" loading="lazy" decoding="async" alt="GenHax desktop app for the outreach agent: dashboard showing the Chrome extension connected, account details, daily credits and a Stop agent button.">
+            </span>
+            <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>Enlarge</span>
+          </button>
+          <figcaption>The GenHax desktop app: Chrome extension connected, account, daily credits and the Stop agent control.</figcaption>
+        </figure>
+      </section>
+
+    <nav class="case__pager" aria-label="More case studies">
+      <a href="crm-reactivation-agent.html"><span class="case__pager-label">← Previous</span><span class="case__pager-title">CRM Reactivation Agent</span></a>
+      <a href="social-content-publishing-agent.html"><span class="case__pager-label">Next →</span><span class="case__pager-title">Social Content Publishing Agent</span></a>
+    </nav>
+  </article>
+</main>
+
+<footer class="case-footer">
+  <div class="section-inner">
+    <p>© 2026 Anthony Rasolofoarimanana</p>
+    <nav aria-label="Footer">
+      <a href="../#agents">All AI agents</a>
+      <a href="../assets/Anthony_Rasolofoarimanana_Resume.pdf" download="Anthony_Rasolofoarimanana_Resume.pdf">Download résumé</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../case-study.js"></script>
+<script src="../agent-lightbox.js"></script>
+</body>
+</html>

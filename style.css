@@ -2264,7 +2264,8 @@ html:not([data-theme="dark"]) .changelog__entry{
 .cert-card__title-group{ display:flex; align-items:center; gap:8px; margin-bottom:4px; }
 .cert-card__icon{ width:32px; height:32px; border-radius:9px; }
 .cert-card__title-group .cert-card__mono{ margin-bottom: 0; }
-.cert-card__mono{
+.cert-card__mono,
+.agent-card__tag{
   display:inline-block;
   font-family: var(--font-mono);
   font-size: 11px;
@@ -3060,3 +3061,370 @@ html:not([data-theme="dark"]) .changelog__entry{
   .contact__badges{ margin-top: -14px; }
   .contact__form{ padding: 26px 22px 24px; }
 }
+
+/* ==========================================================================
+   AI agent work (Dec 2026)
+   Hero tagline, AI Agent Projects cards, screenshot frame + preview dialog,
+   tech chips, and the Skills tabs. Built only from the existing tokens.
+   ========================================================================== */
+
+/* Screen-reader-only text */
+.visually-hidden{
+  position:absolute !important;
+  width:1px; height:1px;
+  padding:0; margin:-1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+  border:0;
+}
+
+/* ---------- Hero tagline ---------- */
+.hero__tagline{
+  font-family: var(--font-mono);
+  font-size: .86rem;
+  line-height: 1.6;
+  color: var(--ink-dim);
+  max-width: 560px;
+  margin: -8px 0 22px;
+  animation: motionRise .85s ease both;
+  animation-delay: .21s;
+}
+
+/* ---------- AI Agent Projects ---------- */
+.agents__intro{
+  color: var(--ink-dim);
+  font-size: 1.02rem;
+  max-width: 62ch;
+  margin: -24px 0 40px;
+}
+.agents__grid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+.agent-card{
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  display:flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(20,20,15,.04);
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+}
+.agent-card.is-visible{ opacity: 1; transform: translateY(0); }
+.agent-card:nth-child(2){ transition-delay: .08s, .08s, 0s, 0s; }
+.agent-card:nth-child(3){ transition-delay: .16s, .16s, 0s, 0s; }
+.agent-card:hover{ box-shadow: 0 22px 48px rgba(20,20,15,.10); border-color: rgba(36,81,184,.22); }
+html[data-theme="dark"] .agent-card:hover{ box-shadow: 0 22px 48px rgba(0,0,0,.35); border-color: rgba(125,163,245,.28); }
+
+.agent-card__body{
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px 24px;
+  flex: 1;
+}
+.agent-card__tag{ margin-bottom: 2px; }
+.agent-card h3{ font-family: var(--font-display); font-size: 1.15rem; line-height: 1.3; }
+.agent-card__summary{ color: var(--ink); font-size: .95rem; line-height: 1.55; }
+.agent-card__list{
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 6px;
+  display:grid;
+  gap: 10px;
+}
+.agent-card__list li{
+  position: relative;
+  padding-left: 16px;
+  color: var(--ink-dim);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.agent-card__list li::before{
+  content:'';
+  position:absolute;
+  left: 0;
+  top: .62em;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.agent-card__list strong{ color: var(--ink); font-weight: 600; }
+.agent-card__footer{
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.agent-card__cta{
+  display:inline-flex;
+  align-items:center;
+  gap: 6px;
+  min-height: 44px;
+  width: max-content;
+}
+.agent-card__cta::after{ display:none; }
+.agent-card__cta svg{ width: 16px; height: 16px; transition: transform .25s var(--ease); }
+.agent-card__cta:hover svg,
+.agent-card__cta:focus-visible svg{ transform: translateX(3px); }
+.agent-card__cta:hover{ text-decoration: underline; text-underline-offset: 4px; }
+
+/* Tablet: one card per row, screenshot beside the text */
+@media (max-width: 959px){
+  .agents__grid{ grid-template-columns: 1fr; gap: 20px; }
+  .agent-card{ display:grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .agent-card .shot{ border-bottom: none; border-right: 1px solid var(--line); padding-bottom: 12px; }
+  .agent-card .shot__window{ border-bottom: 1px solid var(--line); border-radius: 12px; }
+}
+/* Phone: stacked */
+@media (max-width: 640px){
+  .agent-card{ display:flex; }
+  .agent-card .shot{ border-right: none; border-bottom: 1px solid var(--line); padding-bottom: 0; }
+  .agent-card .shot__window{ border-bottom: none; border-radius: 12px 12px 0 0; }
+  .agent-card__body{ padding: 20px 20px 22px; }
+  .agents__intro{ margin-top: -28px; }
+}
+
+/* ---------- Screenshot frame (used in cards and case studies) ---------- */
+.shot{
+  display:flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 12px 12px 0;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  cursor: zoom-in;
+  position: relative;
+  align-self: stretch;
+}
+.shot__window{
+  display:block;
+  position: relative;
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  background: var(--card-bg);
+  overflow: hidden;
+}
+.shot__chrome{
+  display:flex;
+  align-items:center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.shot__chrome i{ width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.shot__img{
+  display:block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 0% 0%;
+  /* slow pan across the app on hover/focus, so more of the UI can be read */
+  transition: object-position 6s cubic-bezier(.45,.05,.55,.95), transform .5s var(--ease);
+}
+.shot:hover .shot__img,
+.shot:focus-visible .shot__img{ object-position: 100% 100%; transform: scale(1.02); }
+.shot__zoom{
+  position:absolute;
+  right: 12px;
+  bottom: 12px;
+  display:inline-flex;
+  align-items:center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-m);
+  transition: transform .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+}
+.shot__zoom svg{ width: 14px; height: 14px; }
+.shot:hover .shot__zoom,
+.shot:focus-visible .shot__zoom{ transform: translateY(-2px); border-color: var(--blue); color: var(--blue); }
+.shot:focus-visible{ outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 0; }
+
+/* Large, uncropped variant for case-study pages */
+.shot--large{
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px 16px 0;
+  overflow: hidden;
+}
+.shot--large .shot__img{ aspect-ratio: auto; object-fit: contain; }
+.shot--large:hover .shot__img,
+.shot--large:focus-visible .shot__img{ transform: none; }
+.shot--large:focus-visible{ border-radius: 20px; }
+
+@media (prefers-reduced-motion: reduce){
+  .shot:hover .shot__img,
+  .shot:focus-visible .shot__img{ object-position: 0% 0%; transform: none; }
+  .agent-card{ opacity: 1; transform: none; }
+}
+
+/* ---------- Tech chips ---------- */
+.chip-list{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.chip{
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  line-height: 1.4;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+/* ---------- Screenshot preview dialog ---------- */
+.lightbox{
+  width: min(1240px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card-bg);
+  color: var(--ink);
+  box-shadow: var(--shadow-l);
+  overflow: hidden;
+}
+.lightbox[open]{ animation: lightboxIn .28s var(--ease) both; }
+.lightbox::backdrop{
+  background: rgba(10,12,16,.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.lightbox__figure{ margin: 0; display:flex; flex-direction: column; }
+.lightbox__img{
+  display:block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 120px);
+  object-fit: contain;
+  background: var(--bg-alt);
+}
+.lightbox__caption{
+  padding: 14px 64px 16px 20px;
+  font-size: .9rem;
+  color: var(--ink-dim);
+  border-top: 1px solid var(--line);
+}
+.lightbox__close{
+  position:absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 44px;
+  height: 44px;
+  display:grid;
+  place-items:center;
+  border-radius: 50%;
+  color: var(--ink);
+  transition: background .2s var(--ease);
+}
+.lightbox__close:hover{ background: var(--bg-alt); }
+.lightbox__close svg{ width: 20px; height: 20px; }
+html.lightbox-open{ overflow: hidden; }
+@keyframes lightboxIn{
+  from{ opacity: 0; transform: translateY(10px) scale(.98); }
+  to{ opacity: 1; transform: none; }
+}
+
+/* ---------- Skills tabs ---------- */
+.skills__tabs{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -16px 0 8px;
+}
+.skills__tabs[hidden]{ display:none; }
+.skills__tab{
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--ink-dim);
+  font-family: var(--font-mono);
+  font-size: .82rem;
+  font-weight: 600;
+  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.skills__tab:hover{ border-color: var(--blue); color: var(--blue); }
+.skills__tab[aria-selected="true"]{
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--card-bg);
+}
+.skills__tab svg{ width: 15px; height: 15px; }
+.skills__grid[hidden]{ display:none; }
+.skills__grid.is-entering{ animation: motionRise .45s var(--ease) both; }
+/* Tab panels: categories stack as full-width cards and each card lays its
+   skills out in a responsive grid, so card height always follows its content
+   (no empty columns, no blank space inside cards). */
+.skills__grid--stack{
+  columns: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.skills__grid--stack[hidden]{ display: none; }
+.skills__grid--stack .skill-card{ margin-bottom: 0; }
+.skills__grid--stack .skill-list{
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  column-gap: 36px;
+  row-gap: 6px;
+}
+.skills__grid--stack .skill-list li{
+  border-bottom: none;
+  padding: 10px 0;
+}
+@media (max-width: 640px){
+  .skills__grid--stack .skill-list{ row-gap: 2px; }
+}
+.skills__grid:focus-visible{ outline-offset: 8px; border-radius: 12px; }
+
+/* Inline link inside experience bullets */
+.tag-text a{
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.tag-text a:hover{ text-decoration-thickness: 2px; }
+
+/* Desktop nav between the burger breakpoint (900px) and 1100px: drop the
+   decorative link numbers and use the short name so every link fits. */
+@media (min-width: 901px) and (max-width: 1099px){
+  .nav__links > .nav__link::before{ display:none; }
+  .nav__name-full{ display:none; }
+  .nav__name-short{ display:inline; }
+}
+
+.nowrap{ white-space: nowrap; }

@@ -55,6 +55,18 @@
         lenis.scrollTo(target, { offset: -70 });
       });
     });
+
+    // Deep links from other pages (e.g. "/#agents" from a case study):
+    // Lenis starts at the top and overrides the browser's hash jump, so
+    // jump to the section ourselves once layout has settled.
+    if (location.hash.length > 1) {
+      var deepTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (deepTarget) {
+        window.addEventListener("load", function () {
+          lenis.scrollTo(deepTarget, { offset: -70, immediate: true });
+        });
+      }
+    }
   }
 
   if (typeof ScrollTrigger === "undefined") return;
